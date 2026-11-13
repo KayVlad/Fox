@@ -83,6 +83,7 @@ Preferences.addAll([
   },
   { id: "dom.ipc.processCount", type: "int" },
   { id: "dom.ipc.processCount.web", type: "int" },
+  { id: "fission.autostart", type: "bool" },
   { id: "layers.acceleration.disabled", type: "bool", inverted: true },
 
   // Link previews
@@ -598,6 +599,36 @@ Preferences.addSetting({
 Preferences.addSetting({
   id: "contentProcessCount",
   pref: "dom.ipc.processCount",
+  deps: ["useRecommendedPerformanceSettings", "siteIsolation"],
+  visible: ({ useRecommendedPerformanceSettings }) =>
+    !useRecommendedPerformanceSettings.value,
+  disabled: ({ siteIsolation }) =>
+    siteIsolation.value || Services.appinfo.fissionAutostart,
+  getControlConfig(config, _deps, setting) {
+    let defaultCount = setting.pref.defaultValue;
+    let counts = [
+      ...new Set([1, 2, 3, 4, 5, 6, 7, 8, defaultCount, setting.value]),
+    ];
+    return {
+      ...config,
+      options: counts
+        .sort((a, b) => a - b)
+        .map(value => ({
+          key: value,
+          value,
+          ...(value == defaultCount
+            ? {
+                l10nId: "performance-default-content-process-count",
+                l10nArgs: { num: value },
+              }
+            : { controlAttrs: { label: String(value) } }),
+        })),
+    };
+  },
+});
+Preferences.addSetting({
+  id: "siteIsolation",
+  pref: "fission.autostart",
 });
 Preferences.addSetting({
   id: "allowHWAccel",
@@ -863,6 +894,15 @@ SettingGroupManager.registerGroups({
       {
         id: "allowHWAccel",
         l10nId: "performance-allow-hw-accel",
+      },
+      {
+        id: "siteIsolation",
+        l10nId: "fox-performance-site-isolation",
+      },
+      {
+        id: "contentProcessCount",
+        control: "moz-select",
+        l10nId: "fox-performance-content-process-count",
       },
     ],
   },

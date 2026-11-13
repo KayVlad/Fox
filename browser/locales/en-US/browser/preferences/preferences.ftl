@@ -851,6 +851,16 @@ performance-limit-content-process-blocked-desc = Modifying the number of content
 performance-default-content-process-count =
     .label = { $num } (default)
 
+fox-performance-site-isolation =
+    .label = Enable site isolation
+    .description = Restart the browser to apply changes. Turn this off to share content processes between sites.
+    .accesskey = i
+
+fox-performance-content-process-count =
+    .label = Shared content process limit
+    .description = Applies per pool with site isolation off after restarting. Private windows and each container have separate pools. Extensions, browser pages, and other services use additional processes.
+    .accesskey = l
+
 ## General Section - Browsing
 
 browsing-group =

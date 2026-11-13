@@ -1,0 +1,3 @@
+. "$topsrcdir/fox/mozconfig"
+ac_add_options --enable-tests
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-fox-test

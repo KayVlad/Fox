@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Fox shared process test</title>
+<body>
+  <script>
+    if (!location.search) {
+      let frame = document.createElement("iframe");
+      frame.src =
+        "https://example.org/browser/browser/components/preferences/tests/performance/file_fox_process.html?frame";
+      document.body.append(frame);
+    }
+  </script>
+</body>

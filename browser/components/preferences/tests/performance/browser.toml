@@ -1,8 +1,16 @@
 [DEFAULT]
 support-files = [
+  "file_fox_process.html",
   "head.js",
 ]
 tags = "os_integration"
+
+["browser_fox_process_count.js"]
+
+["browser_fox_shared_processes.js"]
+skip-if = [
+  "fission",
+]
 
 ["browser_layersacceleration.js"]
 

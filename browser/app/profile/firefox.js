@@ -69,9 +69,11 @@ pref("extensions.webextensions.remote", true);
 // Disable the deprecated filter applied to the pageAction icon on all channels.
 pref("extensions.webextensions.pageActionIconDarkModeFilter.enabled", false);
 
-// Require signed add-ons by default
+// Require signed language packs by default
 pref("extensions.langpacks.signatures.required", true);
-pref("xpinstall.signatures.required", true);
+pref("xpinstall.signatures.required", false);
+
+pref("fission.autostart", false);
 
 // Enable data collection permissions.
 pref("extensions.dataCollectionPermissions.enabled", true);

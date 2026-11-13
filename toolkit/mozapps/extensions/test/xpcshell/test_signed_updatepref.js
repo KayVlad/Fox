@@ -46,6 +46,25 @@ add_task(async function setup() {
   createAppInfo("xpcshell@tests.mozilla.org", "XPCShell", "4", "4");
 });
 
+add_task(async function test_unsigned_survives_restart() {
+  Services.prefs.setBoolPref(PREF_XPI_SIGNATURES_REQUIRED, false);
+  await promiseStartupManager();
+  await promiseInstallFile(do_get_file(DATA + "unsigned.xpi"));
+  await promiseRestartManager();
+
+  let changes = await verifySignatures();
+  Assert.deepEqual(changes.disabled, []);
+
+  let addon = await promiseAddonByID(ID);
+  Assert.notEqual(addon, null);
+  Assert.equal(addon.signedState, AddonManager.SIGNEDSTATE_MISSING);
+  Assert.ok(!addon.appDisabled);
+  Assert.ok(addon.isActive);
+
+  await addon.uninstall();
+  await promiseShutdownManager();
+});
+
 // Updating the pref without changing the app version won't disable add-ons
 // immediately but will after a signing check
 add_task(async function () {
