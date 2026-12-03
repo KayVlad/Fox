@@ -4578,6 +4578,9 @@ void PreferencesImpl::SetupTelemetryPref() {
 #else  // !MOZ_WIDGET_ANDROID
 
 static bool TelemetryPrefValue() {
+#  ifndef MOZ_DATA_REPORTING
+  return false;
+#  else
   // For platforms with Unified Telemetry (here meaning not-Android),
   // toolkit.telemetry.enabled determines whether we send "extended" data.
   // We only want extended data from pre-release channels due to size.
@@ -4590,12 +4593,12 @@ static bool TelemetryPrefValue() {
     return true;
   }
 
-#  ifndef MOZILLA_OFFICIAL
+#    ifndef MOZILLA_OFFICIAL
   // Local developer builds: non-official builds on the "default" channel.
   if (channel.EqualsLiteral("default")) {
     return true;
   }
-#  endif
+#    endif
 
   // Release Candidate builds: builds that think they are release builds, but
   // are shipped to beta users.
@@ -4609,6 +4612,7 @@ static bool TelemetryPrefValue() {
   }
 
   return false;
+#  endif
 }
 
 /* static */

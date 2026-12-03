@@ -65,6 +65,41 @@ Raw data: `artifacts/awsy-isolated/perfherder-data.json` and
 memory reports. Logs: `artifacts/test-memory-isolated-2.log` and
 `artifacts/test-memory-shared.log`.
 
+## Lean build validation (2026-12-03)
+
+After adding build-time stripping (`--disable-crashreporter`,
+`--disable-parental-controls`, `--disable-webspeech`, `--disable-synth-speechd`,
+`--disable-necko-wifi`, `--disable-backgroundtasks`, `MOZ_TELEMETRY_REPORTING=`,
+and `MOZ_SERVICES_HEALTHREPORT` / `MOZ_NORMANDY` disabled), lean defaults
+(including `dom.ipc.processCount=2`, disabled prelaunch/preload/prefetch,
+disabled AI/ML/Sync/New Tab bloat, and enabled Linux low-memory tab unloading),
+and the `Preferences.cpp` telemetry lock fix:
+
+| Check | Result |
+| --- | --- |
+| Full source build (`obj-fox-test`) + incremental binary refresh | Passed (`artifacts/build-lean.log`, `artifacts/build-binaries-lean.log`) |
+| Marionette runtime suite (`fox/tests/test_runtime.py`) | 2/2 passed (`artifacts/test-runtime-lean-4.log`) |
+| Extension signing xpcshell tests | 2/2 passed (`artifacts/test-signing-lean.log`) |
+| Preferences suite without Fission | 83 passed; 0 failed (`artifacts/test-performance-shared-lean.log`) |
+| Preferences suite with Fission | 46 passed; 0 failed (`artifacts/test-performance-isolated-lean.log`) |
+| Targeted linters (`lintpref`, `eslint`, `ruff`, `clang-format`) | Passed, 0 errors (`artifacts/lint-lean-final.log`) |
+
+Paired 12-page AWSY replay (`artifacts/awsy-lean-default/perfherder-data.json`,
+log `artifacts/test-memory-lean-default.log`) using Fox's default shared mode
+(`dom.ipc.processCount=2`):
+
+| Checkpoint / Metric | Fission baseline | Shared limit 1 (prior) | Fox lean default (limit 2) |
+| --- | ---: | ---: | ---: |
+| Fresh start resident memory | 518.83 MiB | 505.93 MiB | 433.79 MiB (-16.4% vs Fission) |
+| Fresh start explicit memory | 380.57 MiB | 371.33 MiB | 304.80 MiB (-19.9% vs Fission) |
+| TabsOpenSettled resident memory | 1,772.84 MiB | 1,402.95 MiB | 1,428.92 MiB (-19.4% vs Fission) |
+| TabsOpenSettled (+forced GC) resident | 1,526.57 MiB | 1,254.96 MiB | 1,250.42 MiB (-18.1% vs Fission) |
+| TabsClosed [+30s] resident memory | 564.15 MiB | 674.49 MiB | 570.30 MiB |
+| Total / web processes at TabsOpenSettled | 34 / 25 | 7 / 1 | 7 / 2 |
+
+The generated AWSY proxy policy in `obj-fox-test/dist/bin/distribution/policies.json`
+was removed after testing.
+
 The older TP5 localhost page set was avoided because different localhost ports
 have the same site identity in this release. Results paths must be absolute
 for the memory dumper. The generated proxy policy in the build's distribution

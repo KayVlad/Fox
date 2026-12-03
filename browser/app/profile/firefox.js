@@ -3911,3 +3911,110 @@ pref("distribution.mozillaonline.ignore", true);
 #ifdef XP_MACOSX
   pref("browser.macAppMenu.setAsDefaultShown", false);
 #endif
+
+// Fox defaults for lean everyday browsing.
+pref("datareporting.policy.dataSubmissionEnabled", false);
+pref("datareporting.usage.uploadEnabled", false);
+pref("toolkit.telemetry.unified", false);
+pref("toolkit.telemetry.archive.enabled", false);
+pref("toolkit.telemetry.server", "");
+pref("toolkit.telemetry.shutdownPingSender.enabled", false);
+pref("toolkit.telemetry.firstShutdownPing.enabled", false);
+pref("toolkit.telemetry.newProfilePing.enabled", false);
+pref("toolkit.telemetry.bhrPing.enabled", false);
+pref("app.normandy.enabled", false);
+pref("app.shield.optoutstudies.enabled", false);
+pref("nimbus.rollouts.enabled", false);
+pref("browser.discovery.enabled", false);
+pref("browser.preferences.experimental.hidden", true);
+pref("browser.newtabpage.activity-stream.telemetry", false);
+pref("browser.newtabpage.activity-stream.feeds.telemetry", false);
+pref("browser.newtabpage.activity-stream.telemetry.privatePing.enabled", false);
+
+pref("browser.ai.control.default", "blocked");
+pref("browser.ml.enable", false);
+pref("browser.ml.chat.enabled", false);
+pref("browser.ml.chat.sidebar", false);
+pref("browser.ml.chat.shortcuts", false);
+pref("browser.ml.chat.shortcuts.custom", false);
+pref("browser.ml.chat.shortcuts.smartwindow", false);
+pref("browser.ml.linkPreview.enabled", false);
+pref("browser.tabs.groups.smart.enabled", false);
+pref("browser.tabs.groups.smart.userEnabled", false);
+pref("browser.smartwindow.enabled", false);
+pref("browser.translations.enable", false);
+pref("browser.translations.select.enable", false);
+pref("browser.translations.quickAction.enabled", false);
+pref("extensions.ml.enabled", false);
+pref("pdfjs.enableAltText", false);
+pref("pdfjs.enableAltTextModelDownload", false);
+pref("browser.preferences.aiControls", false);
+
+pref("browser.newtabpage.activity-stream.showSearch", true);
+pref("browser.newtabpage.activity-stream.feeds.topsites", true);
+pref("browser.newtabpage.activity-stream.discoverystream.enabled", false);
+pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
+pref("browser.newtabpage.activity-stream.feeds.section.highlights", false);
+pref("browser.newtabpage.activity-stream.showSponsored", false);
+pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
+pref("browser.newtabpage.activity-stream.showWeather", false);
+pref("browser.newtabpage.activity-stream.discoverystream.region-weather-config", "");
+pref("browser.newtabpage.activity-stream.discoverystream.region-spocs-config", "");
+pref("browser.newtabpage.activity-stream.discoverystream.sections.region-content-config", "");
+pref("browser.newtabpage.activity-stream.discoverystream.promoCard.visible", false);
+pref("browser.newtabpage.activity-stream.unifiedAds.tiles.enabled", false);
+pref("browser.newtabpage.activity-stream.unifiedAds.spocs.enabled", false);
+pref("browser.newtabpage.activity-stream.widgets.marketGate.enabled", false);
+pref("browser.newtabpage.activity-stream.widgets.enabled", false);
+pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
+pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
+pref("browser.urlbar.quicksuggest.enabled", false);
+pref("browser.urlbar.quicksuggest.online.enabled", false, sticky);
+pref("browser.urlbar.suggest.quicksuggest.all", false, sticky);
+pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false, sticky);
+pref("browser.urlbar.suggest.quicksuggest.sponsored", false, sticky);
+pref("browser.urlbar.suggest.weather", false);
+pref("browser.urlbar.suggest.trending", false);
+pref("browser.urlbar.suggest.amp", false);
+pref("browser.urlbar.suggest.yelp", false);
+pref("browser.urlbar.suggest.yelpRealtime", false);
+pref("browser.urlbar.suggest.sports", false);
+pref("browser.urlbar.suggest.addons", false);
+pref("browser.urlbar.suggest.mdn", false);
+pref("browser.urlbar.suggest.importantDates", false);
+pref("browser.urlbar.suggest.temporal", false);
+pref("browser.urlbar.suggest.temporal.seasonal", false);
+pref("browser.urlbar.suggest.realtimeOptIn", false);
+pref("browser.vpn_promo.enabled", false);
+pref("browser.promo.pin.enabled", false);
+pref("browser.promo.relay.enabled", false);
+pref("browser.preferences.moreFromMozilla", false);
+
+pref("identity.fxaccounts.enabled", false);
+pref("identity.fxaccounts.toolbar.enabled", false);
+pref("identity.fxaccounts.toolbar.defaultVisible", false);
+pref("identity.fxaccounts.toolbar.pxiToolbarEnabled", false);
+pref("identity.fxaccounts.toolbar.pxiToolbarEnabled.monitorEnabled", false);
+pref("identity.fxaccounts.toolbar.pxiToolbarEnabled.relayEnabled", false);
+pref("identity.fxaccounts.toolbar.pxiToolbarEnabled.vpnEnabled", false);
+pref("identity.fxaccounts.pairing.enabled", false);
+pref("identity.fxaccounts.commands.remoteTabManagement.enabled", false);
+pref("browser.urlbar.suggest.remotetab", false);
+
+pref("dom.ipc.processCount", 2);
+pref("dom.ipc.processPrelaunch.enabled", false);
+pref("browser.newtab.preload", false);
+pref("browser.tabs.remote.warmup.enabled", false);
+pref("network.prefetch-next", false);
+pref("network.dns.disablePrefetch", true);
+pref("network.dns.disablePrefetchFromHTTPS", true);
+pref("network.http.speculative-parallel-limit", 0);
+pref("browser.urlbar.speculativeConnect.enabled", false);
+pref("browser.tabs.unloadOnLowMemory", true);
+#if defined(XP_WIN) || defined(XP_LINUX)
+pref("browser.low_commit_space_threshold_mb", 512);
+#endif
+#ifdef XP_LINUX
+pref("browser.low_commit_space_threshold_percent", 10);
+#endif
+pref("browser.tabs.min_inactive_duration_before_unload", 300000);

@@ -190,6 +190,28 @@ var SidebarController = {
       ],
     ]);
 
+    const syncedTabsSidebar = this._sidebars.get("viewTabsSidebar");
+    XPCOMUtils.defineLazyPreferenceGetter(
+      syncedTabsSidebar,
+      "visible",
+      "identity.fxaccounts.enabled",
+      false,
+      () => {
+        if (this.uninitializing) {
+          return;
+        }
+        if (
+          !syncedTabsSidebar.visible &&
+          this._state.command == "viewTabsSidebar"
+        ) {
+          this._state.command = "";
+          this.lastOpenedId = null;
+          this.hide();
+        }
+        window.dispatchEvent(new CustomEvent("SidebarItemChanged"));
+      }
+    );
+
     this.registerPrefSidebar(
       "browser.ml.chat.enabled",
       "viewGenaiChatSidebar",

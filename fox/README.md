@@ -12,17 +12,44 @@ Based on Mozilla Firefox release, initially 160.0.1 at
 
 ## Scope
 
-Fox defaults to allowing persistent unsigned WebExtensions and sharing web
-content processes between sites. The OS content sandbox stays enabled.
-Language packs still require signatures.
+Fox is a leaner Firefox fork for everyday browsing on resource-constrained
+devices. It defaults to:
+
+- Persistent unsigned WebExtensions (`xpinstall.signatures.required=false`),
+  while language packs still require signatures and the OS content sandbox stays
+  enabled.
+- Shared web content processes (`fission.autostart=false`) with a default shared
+  pool limit of `2` (`dom.ipc.processCount=2`), plus Linux low-memory tab
+  unloading enabled (`browser.tabs.unloadOnLowMemory=true`, 10% / 512 MiB
+  thresholds, 5-minute minimum inactivity) and idle preloading/prefetching
+  disabled (`dom.ipc.processPrelaunch.enabled=false`,
+  `browser.newtab.preload=false`, `browser.tabs.remote.warmup.enabled=false`,
+  `network.prefetch-next=false`, `network.dns.disablePrefetch=true`,
+  `network.http.speculative-parallel-limit=0`).
+- Telemetry, data reporting, Normandy/studies, Nimbus rollouts, crash reporting,
+  parental controls, speech synthesis, necko-wifi, and background tasks disabled
+  at build time and/or via defaults.
+- AI and local ML features disabled (`browser.ai.control.default="blocked"`,
+  `browser.ml.enable=false`, chatbot sidebar, link previews, smart tab groups,
+  local translations, PDF.js AI alt-text) with the AI Controls Settings pane
+  hidden.
+- Minimal New Tab (search bar and shortcuts only; no Pocket/Discover stories,
+  sponsored tiles, weather, widgets, or CFR promos), clean URL bar suggestions,
+  and More from Mozilla hidden.
+- Mozilla Accounts and Sync disabled by default (`identity.fxaccounts.enabled=false`),
+  hiding Sync toolbar/sidebar UI and account promos.
+
+Everyday browsing features stay enabled: Widevine/EME DRM support, hardware
+video decoding and WebGL, WebRTC, the built-in PDF viewer (without AI alt-text),
+Reader Mode, and Developer Tools.
 
 In Settings, open Tabs and Browsing, then Performance. Turn off "Use recommended
 performance settings" to show the shared content process limit. Choose 1–8
 processes; an existing custom value is also preserved in the selector. Restart
 after changing the process settings. The limit controls the shared web-process
 pool. Normal tabs, private windows, and each container have separate pools,
-each with this limit. GPU, networking, extensions, privileged pages, preallocated
-processes, and other process types have separate allocation rules.
+each with this limit. GPU, networking, extensions, privileged pages, and other
+process types have separate allocation rules.
 
 "Enable site isolation" restores Fission after restart. The shared process
 selector is disabled while Fission is active or selected for the next startup.
@@ -41,7 +68,10 @@ The ignored root `mozconfig` sources the tracked `fox/mozconfig`. Recreate it
 with `. "$topsrcdir/fox/mozconfig"` as its single line when setting up a new clone.
 
 The configuration uses unofficial branding and four build jobs, and disables
-debug symbols, tests, and the Mozilla application updater.
+debug symbols, tests, the Mozilla application updater, crash reporter, parental
+controls, Web Speech / speech-dispatcher, necko-wifi, background tasks, and
+telemetry reporting. `browser/moz.configure` also disables Health Report and
+Normandy so `MOZ_DATA_REPORTING` is compiled out.
 Updates must be built from upstream; do not point this fork at Mozilla's binary
 update service. Full source builds are required to validate signing and native
 process-model changes. Artifact builds are insufficient for those changes.
